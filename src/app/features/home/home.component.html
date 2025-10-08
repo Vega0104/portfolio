@@ -1,0 +1,109 @@
+<section class="min-h-screen flex items-center justify-center relative overflow-hidden pt-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10">
+    <div class="fade-in">
+
+      <div class="mb-8">
+        <span class="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl text-cyan-400 font-medium">
+          Bonjour, je suis
+        </span>
+      </div>
+
+      <h1 class="text-4xl sm:text-6xl lg:text-7xl font-bold mb-6">
+        <span class="block gradient-text" [class.typing-animation]="isTyping">
+          {{ displayedName }}
+        </span>
+      </h1>
+
+      <h2 class="text-xl sm:text-2xl lg:text-3xl text-gray-300 mb-8 slide-up">
+        Développeur
+        <span class="text-cyan-400 font-semibold">Full Stack</span>
+        passionné
+      </h2>
+
+      <p class="text-lg sm:text-xl text-gray-400 max-w-3xl mx-auto mb-12 slide-up">
+        Je crée des applications web modernes et performantes avec
+        <span class="text-red-400 font-medium"><a routerLink="/skills">Angular</a></span>, et
+        <span class="text-blue-400 font-medium"><a routerLink="/skills">Flask</a></span>.
+        Passionné par l'innovation et toujours à la recherche de nouveaux défis !
+      </p>
+
+
+      <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16 slide-up">
+        <a routerLink="/projects" class="btn-primary">
+          Voir mes projets
+        </a>
+        <a routerLink="/contact" class="btn-secondary">
+          Me contacter
+        </a>
+        <a href="#" class="btn-secondary" (click)="downloadCV($event)">
+          📄 Télécharger CV
+        </a>
+      </div>
+
+
+      <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+        <div class="flex flex-col items-center text-gray-400">
+          <span class="text-sm mb-2">Scroll pour découvrir</span>
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+          </svg>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Quick About Section -->
+<section class="section-padding bg-gradient-to-b from-transparent to-slate-900/20">
+  <div class="max-w-6xl mx-auto">
+
+    <div class="text-center mb-16">
+      <h3 class="text-3xl sm:text-4xl font-bold gradient-text mb-4">
+        Qui suis-je ?
+      </h3>
+      <p class="text-xl text-gray-400 max-w-2xl mx-auto">
+        Un développeur passionné qui transforme des idées en solutions digitales innovantes
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8">
+
+      <!-- Card 1 -->
+      <div class="glass-effect p-8 text-center hover:scale-105 transition-transform duration-300">
+        <div class="text-4xl mb-4">🚀</div>
+        <h4 class="text-xl font-semibold text-cyan-400 mb-4">Performance</h4>
+        <p class="text-gray-300">
+          Applications optimisées pour une expérience utilisateur fluide et rapide
+        </p>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="glass-effect p-8 text-center hover:scale-105 transition-transform duration-300">
+        <div class="text-4xl mb-4">💡</div>
+        <h4 class="text-xl font-semibold text-purple-400 mb-4">Innovation</h4>
+        <p class="text-gray-300">
+          Toujours à la pointe des dernières technologies et tendances du développement
+        </p>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="glass-effect p-8 text-center hover:scale-105 transition-transform duration-300">
+        <div class="text-4xl mb-4">🎯</div>
+        <h4 class="text-xl font-semibold text-green-400 mb-4">Précision</h4>
+        <p class="text-gray-300">
+          Code propre, maintenable et respectueux des bonnes pratiques
+        </p>
+      </div>
+
+    </div>
+
+    <!-- CTA vers autres sections -->
+    <div class="text-center mt-16">
+      <a routerLink="/about" class="btn-primary">
+        En savoir plus sur moi
+      </a>
+    </div>
+
+  </div>
+</section>

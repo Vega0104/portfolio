@@ -1,0 +1,317 @@
+<div *ngIf="skill" class="min-h-screen">
+
+  <!-- Navigation sticky -->
+  <nav class="sticky top-16 z-40 bg-slate-900/95 backdrop-blur-sm border-b border-slate-700/50 shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 py-4">
+      <div class="flex items-center justify-between gap-4 flex-wrap">
+
+        <!-- Retour -->
+        <a routerLink="/skills" class="text-cyan-400 hover:text-cyan-300 transition-colors flex items-center gap-2">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+          </svg>
+          Retour aux compétences
+        </a>
+
+        <!-- Sous-menu compétences -->
+        <div class="flex gap-2 flex-wrap">
+          <div class="text-sm text-gray-400 mr-2">Navigation rapide :</div>
+
+          <!-- Compétences techniques -->
+          <div class="flex gap-2 flex-wrap">
+            <span class="text-xs text-gray-500 px-2 py-1">Techniques</span>
+            <a *ngFor="let techSkill of technicalSkills"
+               [routerLink]="['/skills', techSkill.id]"
+               [class.bg-cyan-500/20]="techSkill.id === skillId"
+            [class.border-cyan-400]="techSkill.id === skillId"
+            class="text-xs px-3 py-1 rounded-full border border-slate-600 hover:border-cyan-400 transition-colors"
+            [style.color]="techSkill.id === skillId ? techSkill.color : '#9ca3af'">
+            {{ techSkill.icon }} {{ techSkill.name }}
+            </a>
+          </div>
+
+          <!-- Séparateur -->
+          <div class="w-px bg-slate-600 mx-2"></div>
+
+          <!-- Compétences comportementales -->
+          <div class="flex gap-2 flex-wrap">
+            <span class="text-xs text-gray-500 px-2 py-1">Comportementales</span>
+            <a *ngFor="let behavSkill of behavioralSkills"
+               [routerLink]="['/skills', behavSkill.id]"
+               [class.bg-purple-500/20]="behavSkill.id === skillId"
+            [class.border-purple-400]="behavSkill.id === skillId"
+            class="text-xs px-3 py-1 rounded-full border border-slate-600 hover:border-purple-400 transition-colors"
+            [style.color]="behavSkill.id === skillId ? behavSkill.color : '#9ca3af'">
+            {{ behavSkill.icon }} {{ behavSkill.name }}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Contenu principal -->
+  <article class="section-padding pt-12">
+    <div class="max-w-4xl mx-auto">
+
+      <!-- En-tête -->
+      <header class="text-center mb-16">
+        <div class="inline-block text-7xl mb-6">{{ skill.icon }}</div>
+        <h1 class="text-5xl font-bold gradient-text mb-4">{{ skill.name }}</h1>
+        <div class="inline-block px-4 py-2 rounded-full text-sm font-semibold mb-6"
+             [style.background]="skill.type === 'technical' ? 'linear-gradient(45deg, #06b6d4, #8b5cf6)' : 'linear-gradient(45deg, #10b981, #f59e0b)'">
+          {{ skill.type === 'technical' ? 'Compétence Technique' : 'Compétence Comportementale' }}
+        </div>
+
+        <!-- Niveau de maîtrise -->
+        <div class="mt-6 max-w-md mx-auto">
+          <div class="flex justify-between items-center mb-2">
+            <span class="text-gray-400 font-medium">Niveau de maîtrise</span>
+            <span class="font-bold" [style.color]="skill.color">{{ skill.masteryLevel }}%</span>
+          </div>
+          <div class="w-full bg-gray-700 rounded-full h-4 overflow-hidden">
+            <div class="h-4 rounded-full transition-all duration-1000 ease-out"
+                 [style.width.%]="skill.masteryLevel"
+                 [style.background]="'linear-gradient(90deg, ' + skill.color + ', ' + skill.color + '88)'">
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- 1. Définition -->
+      <section class="mb-16">
+        <h2 class="text-3xl font-bold mb-6 border-l-4 pl-4" [style.border-color]="skill.color">
+          📖 Ma définition
+        </h2>
+        <div class="glass-effect p-8 space-y-6">
+          <div>
+            <h3 class="text-xl font-semibold text-cyan-400 mb-3">Qu'est-ce que c'est ?</h3>
+            <p class="text-gray-300 leading-relaxed text-lg">{{ skill.definition }}</p>
+          </div>
+
+          <div>
+            <h3 class="text-xl font-semibold text-purple-400 mb-3">Contexte professionnel</h3>
+            <p class="text-gray-300 leading-relaxed text-lg">{{ skill.professionalContext }}</p>
+          </div>
+
+          <div>
+            <h3 class="text-xl font-semibold text-green-400 mb-3">Actualité et pertinence</h3>
+            <p class="text-gray-300 leading-relaxed text-lg">{{ skill.currentRelevance }}</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Éléments de preuve -->
+      <section class="mb-16">
+        <h2 class="text-3xl font-bold mb-6 border-l-4 pl-4" [style.border-color]="skill.color">
+          ✅ Mes éléments de preuve
+        </h2>
+
+        <div class="space-y-8">
+          <div *ngFor="let anecdote of skill.anecdotes; let i = index"
+               class="glass-effect p-8 hover:scale-[1.02] transition-transform duration-300">
+
+            <!-- Badge numéro -->
+            <div class="inline-block px-3 py-1 rounded-full text-sm font-semibold mb-4"
+                 [style.background]="'linear-gradient(45deg, ' + skill.color + '44, ' + skill.color + '88)'">
+              Exemple {{ i + 1 }}
+            </div>
+
+            <h3 class="text-2xl font-bold mb-4" [style.color]="skill.color">
+              {{ anecdote.title }}
+            </h3>
+
+            <div class="space-y-4">
+              <div>
+                <h4 class="text-lg font-semibold text-cyan-400 mb-2">📋 Situation</h4>
+                <p class="text-gray-300 leading-relaxed">{{ anecdote.description }}</p>
+              </div>
+
+              <div class="bg-slate-800/50 rounded-lg p-4 border-l-4 border-green-400">
+                <h4 class="text-lg font-semibold text-green-400 mb-2">🎯 Résultat obtenu</h4>
+                <p class="text-gray-300 leading-relaxed">{{ anecdote.result }}</p>
+              </div>
+
+              <div class="bg-slate-800/50 rounded-lg p-4 border-l-4" [style.border-color]="skill.color">
+                <h4 class="text-lg font-semibold mb-2" [style.color]="skill.color">💎 Ma valeur ajoutée</h4>
+                <p class="text-gray-300 leading-relaxed">{{ anecdote.addedValue }}</p>
+              </div>
+
+              <!-- Lien vers projet -->
+              <div *ngIf="anecdote.projectLink" class="pt-2">
+                <a [routerLink]="anecdote.projectLink"
+                   class="inline-flex items-center gap-2 text-cyan-400 hover:text-cyan-300 transition-colors font-medium">
+                  → Voir la réalisation : {{ anecdote.projectName }}
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Autocritique -->
+      <section class="mb-16">
+        <h2 class="text-3xl font-bold mb-6 border-l-4 pl-4" [style.border-color]="skill.color">
+          🔍 Mon autocritique
+        </h2>
+
+        <div class="space-y-6">
+
+          <!-- Importance dans le profil -->
+          <div class="glass-effect p-8">
+            <h3 class="text-xl font-semibold text-purple-400 mb-4 flex items-center gap-2">
+              <span class="text-2xl">⭐</span>
+              Place dans mon profil
+            </h3>
+            <p class="text-gray-300 leading-relaxed text-lg">{{ skill.importanceInProfile }}</p>
+          </div>
+
+          <!-- Vitesse d'acquisition -->
+          <div class="glass-effect p-8">
+            <h3 class="text-xl font-semibold text-cyan-400 mb-4 flex items-center gap-2">
+              <span class="text-2xl">⚡</span>
+              Vitesse d'acquisition
+            </h3>
+            <p class="text-gray-300 leading-relaxed text-lg">{{ skill.acquisitionSpeed }}</p>
+          </div>
+
+          <!-- Recul et réflexion -->
+          <div class="glass-effect p-8">
+            <h3 class="text-xl font-semibold text-orange-400 mb-4 flex items-center gap-2">
+              <span class="text-2xl">💭</span>
+              Mon recul sur cette compétence
+            </h3>
+            <p class="text-gray-300 leading-relaxed text-lg italic">{{ skill.selfReflection }}</p>
+          </div>
+
+          <!-- Conseils -->
+          <div class="glass-effect p-8">
+            <h3 class="text-xl font-semibold text-green-400 mb-4 flex items-center gap-2">
+              <span class="text-2xl">💡</span>
+              Mes conseils pour maîtriser cette compétence
+            </h3>
+            <ul class="space-y-3">
+              <li *ngFor="let advice of skill.adviceToOthers"
+                  class="flex items-start gap-3 text-gray-300">
+                <span class="text-green-400 mt-1 flex-shrink-0">✓</span>
+                <span class="leading-relaxed">{{ advice }}</span>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 4. Évolution -->
+      <section class="mb-16">
+        <h2 class="text-3xl font-bold mb-6 border-l-4 pl-4" [style.border-color]="skill.color">
+          🚀 Mon évolution dans cette compétence
+        </h2>
+
+        <div class="space-y-6">
+
+          <!-- Objectifs futurs -->
+          <div class="glass-effect p-8">
+            <h3 class="text-xl font-semibold text-cyan-400 mb-4 flex items-center gap-2">
+              <span class="text-2xl">🎯</span>
+              Vision à moyen terme
+            </h3>
+            <p class="text-gray-300 leading-relaxed text-lg">{{ skill.futureGoals }}</p>
+          </div>
+
+          <!-- Niveau désiré -->
+          <div class="glass-effect p-8">
+            <h3 class="text-xl font-semibold text-purple-400 mb-4 flex items-center gap-2">
+              <span class="text-2xl">🏆</span>
+              Niveau que je souhaite atteindre
+            </h3>
+            <p class="text-gray-300 leading-relaxed text-lg font-semibold">{{ skill.desiredLevel }}</p>
+          </div>
+
+          <!-- Formations en cours -->
+          <div class="glass-effect p-8">
+            <h3 class="text-xl font-semibold text-orange-400 mb-4 flex items-center gap-2">
+              <span class="text-2xl">📚</span>
+              Formations et apprentissage en cours
+            </h3>
+            <ul class="space-y-3">
+              <li *ngFor="let training of skill.currentTraining"
+                  class="flex items-start gap-3">
+                <span class="text-orange-400 mt-1 flex-shrink-0">→</span>
+                <span class="text-gray-300 leading-relaxed">{{ training }}</span>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 5. Réalisations liées -->
+      <section class="mb-16">
+        <h2 class="text-3xl font-bold mb-6 border-l-4 pl-4" [style.border-color]="skill.color">
+          🔗 Réalisations rattachées à cette compétence
+        </h2>
+
+        <div class="glass-effect p-8">
+          <div class="grid md:grid-cols-2 gap-4">
+            <div *ngFor="let project of skill.relatedProjects"
+                 class="bg-slate-800/50 rounded-lg p-4 border border-slate-700/50 hover:border-cyan-400/50 transition-colors">
+              <a *ngIf="project.link; else noProjectLink"
+                 [routerLink]="project.link"
+                 class="flex items-center justify-between gap-2 text-cyan-400 hover:text-cyan-300 transition-colors">
+                <span class="font-medium">{{ project.name }}</span>
+                <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                </svg>
+              </a>
+              <ng-template #noProjectLink>
+                <span class="text-gray-300 font-medium">{{ project.name }}</span>
+              </ng-template>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA final -->
+      <section class="text-center">
+        <div class="glass-effect p-8 lg:p-12">
+          <h2 class="text-3xl font-bold gradient-text mb-6">Intéressé par cette compétence ?</h2>
+          <p class="text-xl text-gray-300 mb-8">
+            Découvrez comment je peux mettre cette expertise au service de votre projet.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a routerLink="/projects" class="btn-primary">
+              Voir mes réalisations
+            </a>
+            <a routerLink="/contact" class="btn-secondary">
+              Discutons ensemble
+            </a>
+            <a routerLink="/skills" class="btn-secondary">
+              Toutes les compétences
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </article>
+
+</div>
+
+<!-- Message si compétence non trouvée -->
+<div *ngIf="!skill" class="section-padding pt-24 text-center">
+  <div class="max-w-2xl mx-auto">
+    <div class="text-6xl mb-6">🤔</div>
+    <h1 class="text-4xl font-bold gradient-text mb-4">Compétence non trouvée</h1>
+    <p class="text-xl text-gray-400 mb-8">
+      La compétence que vous recherchez n'existe pas ou a été déplacée.
+    </p>
+    <a routerLink="/skills" class="btn-primary inline-block">
+      Retour aux compétences
+    </a>
+  </div>
+</div>

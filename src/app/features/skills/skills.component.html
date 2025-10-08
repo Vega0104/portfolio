@@ -1,0 +1,164 @@
+<!-- Header -->
+<section class="section-padding pt-24">
+  <div class="max-w-6xl mx-auto text-center">
+    <h1 class="section-title">Mes Compétences</h1>
+    <p class="text-xl text-gray-400 max-w-3xl mx-auto mb-10">
+      Un arsenal technique forgé par l’expérience et la passion d’apprendre
+    </p>
+
+    <!-- Sous-menu -->
+    <nav aria-label="Sous-menu compétences" class="mb-6">
+      <ul class="flex flex-wrap items-center justify-center gap-2">
+        <li *ngFor="let item of submenu; let i = index; trackBy: trackByIndex">
+          <a class="px-3 py-2 rounded-full bg-gray-800/70 text-gray-200 text-sm hover:bg-gray-700 hover:text-white transition"
+             [routerLink]="item.link">
+            {{ item.label }}
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <p class="text-xs text-gray-500">
+      Chaque carte ouvre un <strong>aperçu</strong> et un <strong>article dédié</strong>
+      (Définition · Preuves · Autocritique · Évolution · Réalisations).
+    </p>
+  </div>
+</section>
+
+<!-- Article dédié : on capture l’objet dans une variable locale 'art' -->
+<section *ngIf="articleSkill() as art; else listView" class="section-padding pt-0">
+  <div class="max-w-3xl mx-auto">
+    <button (click)="goToList()" class="btn-secondary mb-6">← Retour</button>
+
+    <header class="mb-6 text-center">
+      <div class="text-5xl mb-2">{{ art.icon }}</div>
+      <h2 class="text-3xl font-bold gradient-text mb-2">{{ art.title }}</h2>
+      <p class="text-gray-400">{{ art.short }}</p>
+    </header>
+
+    <article class="prose prose-invert max-w-none">
+      <h3 class="text-2xl font-semibold mt-10 mb-3">Ma définition</h3>
+      <p class="text-gray-300 whitespace-pre-line">
+        {{ art.article.definition }}
+      </p>
+
+      <h3 class="text-2xl font-semibold mt-10 mb-3">Mes éléments de preuve</h3>
+      <div class="space-y-6">
+        <section *ngFor="let a of art.article.proofs" class="glass-effect p-5">
+          <h4 class="text-xl font-semibold">{{ a.title }}</h4>
+          <p class="mt-2"><strong>Contexte :</strong> {{ a.context }}</p>
+          <p class="mt-1"><strong>Action :</strong> {{ a.action }}</p>
+          <p class="mt-1"><strong>Résultat :</strong> {{ a.result }}</p>
+          <p class="mt-2" *ngIf="a.link">
+            <a class="text-cyan-400 underline" [routerLink]="a.link">Voir la réalisation</a>
+          </p>
+        </section>
+      </div>
+
+      <h3 class="text-2xl font-semibold mt-10 mb-3">Mon autocritique</h3>
+      <ul class="list-disc pl-6 text-gray-300">
+        <li><strong>Niveau & priorité :</strong> {{ art.article.selfCritique.mastery }}</li>
+        <li><strong>Vitesse d’acquisition :</strong> {{ art.article.selfCritique.pace }}</li>
+        <li><strong>Recul & conseils :</strong> {{ art.article.selfCritique.hindsight }}</li>
+      </ul>
+
+      <h3 class="text-2xl font-semibold mt-10 mb-3">Mon évolution</h3>
+      <p class="text-gray-300"><strong>Roadmap :</strong> {{ art.article.evolution.roadmap }}</p>
+      <p class="text-gray-300"><strong>Formations :</strong> {{ art.article.evolution.training }}</p>
+
+      <h3 class="text-2xl font-semibold mt-10 mb-3">Réalisations rattachées</h3>
+      <ul class="list-disc pl-6">
+        <li *ngFor="let r of art.article.realizations">
+          <ng-container *ngIf="r.link; else plain">
+            <a class="text-cyan-400 underline" [routerLink]="r.link">{{ r.label }}</a>
+          </ng-container>
+          <ng-template #plain>{{ r.label }}</ng-template>
+        </li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<!-- Vue liste -->
+<ng-template #listView>
+  <!-- Techniques -->
+  <section class="section-padding pt-0">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl font-bold gradient-text text-center mb-10">Compétences techniques</h2>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <article
+          *ngFor="let s of techSkills(); trackBy: trackById"
+          class="glass-effect p-6 hover:scale-[1.02] transition cursor-pointer"
+          (click)="openModal(s)"
+          tabindex="0"
+          role="button"
+          [attr.aria-label]="'Ouvrir l’aperçu de ' + s.title"
+        >
+          <div class="text-4xl mb-3">{{ s.icon }}</div>
+          <h3 class="text-xl font-semibold mb-2" [ngClass]="s.colorClass">{{ s.title }}</h3>
+          <p class="text-gray-300 mb-4">{{ s.short }}</p>
+          <div class="flex items-center justify-between">
+            <a class="btn-secondary" [routerLink]="['/skills', s.slug]" (click)="$event.stopPropagation()">
+              Voir l’article
+            </a>
+            <div class="flex items-center gap-1" aria-label="Niveau">
+              <span *ngFor="let i of [1,2,3,4,5]">
+                <span class="inline-block w-2 h-2 rounded-full"
+                      [class.bg-cyan-400]="i <= s.level"
+                      [class.bg-gray-700]="i > s.level"></span>
+              </span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Non techniques -->
+  <section class="section-padding pt-0">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl font-bold gradient-text text-center mb-10">Compétences non techniques</h2>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <article
+          *ngFor="let s of nonTechSkills(); trackBy: trackById"
+          class="glass-effect p-6 hover:scale-[1.02] transition cursor-pointer"
+          (click)="openModal(s)"
+          tabindex="0"
+          role="button"
+          [attr.aria-label]="'Ouvrir l’aperçu de ' + s.title"
+        >
+          <div class="text-4xl mb-3">{{ s.icon }}</div>
+          <h3 class="text-xl font-semibold mb-2" [ngClass]="s.colorClass">{{ s.title }}</h3>
+          <p class="text-gray-300 mb-4">{{ s.short }}</p>
+          <div class="flex items-center justify-between">
+            <a class="btn-secondary" [routerLink]="['/skills', s.slug]" (click)="$event.stopPropagation()">
+              Voir l’article
+            </a>
+            <div class="flex items-center gap-1" aria-label="Niveau">
+              <span *ngFor="let i of [1,2,3,4,5]">
+                <span class="inline-block w-2 h-2 rounded-full"
+                      [class.bg-cyan-400]="i <= s.level"
+                      [class.bg-gray-700]="i > s.level"></span>
+              </span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</ng-template>
+
+<!-- Modale -->
+<div *ngIf="showModal()" class="fixed inset-0 z-50 flex items-center justify-center p-4"
+     role="dialog" aria-modal="true" (click)="closeModal()">
+  <div class="absolute inset-0 bg-black/60 backdrop-blur" aria-hidden="true"></div>
+  <div class="relative glass-effect max-w-xl w-full p-6" (click)="$event.stopPropagation()">
+    <button class="absolute right-3 top-3 text-gray-400 hover:text-white" aria-label="Fermer" (click)="closeModal()">✕</button>
+    <div class="text-5xl mb-2">{{ modalSkill()?.icon }}</div>
+    <h3 class="text-2xl font-bold mb-2" [ngClass]="modalSkill()?.colorClass">{{ modalSkill()?.title }}</h3>
+    <p class="text-gray-300 mb-4">{{ modalSkill()?.short }}</p>
+    <a class="btn-primary" [routerLink]="['/skills', modalSkill()?.slug]" (click)="closeModal()">Ouvrir l’article détaillé</a>
+  </div>
+</div>
