@@ -22,6 +22,10 @@ export const routes: Routes = [
     title: 'Projets - Portfolio'
   },
   {
+    path: 'projects/:slug',
+    component: ProjectsComponent
+  },
+  {
     path: 'skills',
     component: SkillsComponent,
     title: 'Compétences - Portfolio'

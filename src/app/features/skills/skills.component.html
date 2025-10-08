@@ -1,12 +1,9 @@
-<!-- Header -->
 <section class="section-padding pt-24">
   <div class="max-w-6xl mx-auto text-center">
     <h1 class="section-title">Mes Compétences</h1>
     <p class="text-xl text-gray-400 max-w-3xl mx-auto mb-10">
       Un arsenal technique forgé par l’expérience et la passion d’apprendre
     </p>
-
-    <!-- Sous-menu -->
     <nav aria-label="Sous-menu compétences" class="mb-6">
       <ul class="flex flex-wrap items-center justify-center gap-2">
         <li *ngFor="let item of submenu; let i = index; trackBy: trackByIndex">
@@ -25,14 +22,14 @@
   </div>
 </section>
 
-<!-- Article dédié : on capture l’objet dans une variable locale 'art' -->
 <section *ngIf="articleSkill() as art; else listView" class="section-padding pt-0">
   <div class="max-w-3xl mx-auto">
     <button (click)="goToList()" class="btn-secondary mb-6">← Retour</button>
-
     <header class="mb-6 text-center">
-      <div class="text-5xl mb-2">{{ art.icon }}</div>
-      <h2 class="text-3xl font-bold gradient-text mb-2">{{ art.title }}</h2>
+      <div class="text-5xl mb-2">
+        <img *ngIf="art.isImage" [src]="art.icon" [alt]="art.title" class="w-48 h-48 mx-auto object-contain">
+        <span *ngIf="!art.isImage">{{ art.icon }}</span>
+      </div>
       <p class="text-gray-400">{{ art.short }}</p>
     </header>
 
@@ -95,7 +92,11 @@
           role="button"
           [attr.aria-label]="'Ouvrir l’aperçu de ' + s.title"
         >
-          <div class="text-4xl mb-3">{{ s.icon }}</div>
+          <div class="text-4xl mb-3">
+            <img *ngIf="s.isImage" [src]="s.icon" [alt]="s.title" class="w-48 h-48 object-contain">
+            <span *ngIf="!s.isImage">{{ s.icon }}</span>
+          </div>
+
           <h3 class="text-xl font-semibold mb-2" [ngClass]="s.colorClass">{{ s.title }}</h3>
           <p class="text-gray-300 mb-4">{{ s.short }}</p>
           <div class="flex items-center justify-between">
@@ -115,10 +116,9 @@
     </div>
   </section>
 
-  <!-- Non techniques -->
   <section class="section-padding pt-0">
     <div class="max-w-6xl mx-auto">
-      <h2 class="text-3xl font-bold gradient-text text-center mb-10">Compétences non techniques</h2>
+      <h2 class="text-3xl font-bold gradient-text text-center mb-10">Compétences humaines</h2>
 
       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         <article
@@ -150,15 +150,20 @@
   </section>
 </ng-template>
 
-<!-- Modale -->
 <div *ngIf="showModal()" class="fixed inset-0 z-50 flex items-center justify-center p-4"
      role="dialog" aria-modal="true" (click)="closeModal()">
   <div class="absolute inset-0 bg-black/60 backdrop-blur" aria-hidden="true"></div>
   <div class="relative glass-effect max-w-xl w-full p-6" (click)="$event.stopPropagation()">
     <button class="absolute right-3 top-3 text-gray-400 hover:text-white" aria-label="Fermer" (click)="closeModal()">✕</button>
-    <div class="text-5xl mb-2">{{ modalSkill()?.icon }}</div>
+    <div class="text-5xl mb-2">
+      <img *ngIf="modalSkill()?.isImage"
+           [src]="modalSkill()?.icon"
+           [alt]="modalSkill()?.title"
+           class="w-24 h-24 object-contain mx-auto">
+      <span *ngIf="!modalSkill()?.isImage">{{ modalSkill()?.icon }}</span>
+    </div>
     <h3 class="text-2xl font-bold mb-2" [ngClass]="modalSkill()?.colorClass">{{ modalSkill()?.title }}</h3>
     <p class="text-gray-300 mb-4">{{ modalSkill()?.short }}</p>
-    <a class="btn-primary" [routerLink]="['/skills', modalSkill()?.slug]" (click)="closeModal()">Ouvrir l’article détaillé</a>
+    <a class="btn-primary" [routerLink]="['/skills', modalSkill()?.slug]" (click)="closeModal()">Ouvrir l'article détaillé</a>
   </div>
 </div>

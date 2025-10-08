@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
-import emailjs from 'emailjs-com';
+import emailjs from '@emailjs/browser';
 
 interface FAQ {
   question: string;
@@ -17,25 +17,19 @@ interface FAQ {
   styleUrl: './contact.component.scss'
 })
 export class ContactComponent implements OnInit {
-  
+
   contactForm!: FormGroup;
   isSubmitting = false;
   showSuccessMessage = false;
   showErrorMessage = false;
 
-  // Configuration EmailJS - À personnaliser avec tes clés
   private emailJSConfig = {
-    serviceID: 'YOUR_SERVICE_ID', // À remplacer
-    templateID: 'YOUR_TEMPLATE_ID', // À remplacer
-    userID: 'YOUR_USER_ID' // À remplacer
+    publicKey: 'cPOhdOor8rIq4XQqp',
+    serviceID: 'service_eaqb5gb',
+    templateID: 'template_tqbupy7'
   };
 
   faqs: FAQ[] = [
-    {
-      question: 'Quels sont vos tarifs pour une mission freelance ?',
-      answer: 'Mes tarifs varient selon la complexité du projet, les technologies utilisées et la durée. Pour une application Angular, comptez entre 400€ et 600€ par jour. Je fournis toujours un devis détaillé après analyse de vos besoins.',
-      isOpen: false
-    },
     {
       question: 'Combien de temps faut-il pour développer une application ?',
       answer: 'Cela dépend de la complexité ! Une landing page : 1-2 semaines. Une application simple : 1-2 mois. Une app complexe : 3-6 mois. Je fournis un planning détaillé dès le début du projet.',
@@ -48,7 +42,7 @@ export class ContactComponent implements OnInit {
     },
     {
       question: 'Quelles technologies maîtrisez-vous le mieux ?',
-      answer: 'Mon expertise principale : Angular/TypeScript pour le frontend, Java/Spring Boot pour le backend. Je maîtrise aussi React, Node.js, et j\'apprends actuellement le DevOps (Docker, CI/CD).',
+      answer: 'Mon expertise principale : Angular/TypeScript pour le frontend, Python/Flask pour le backend. Je maîtrise aussi React, Node.js, et j\'apprends actuellement le DevOps (Docker, CI/CD).',
       isOpen: false
     },
     {
@@ -73,18 +67,12 @@ export class ContactComponent implements OnInit {
   private initializeForm(): void {
     this.contactForm = this.fb.group({
       name: ['', [Validators.required, Validators.minLength(2)]],
-      email: ['', [Validators.required, Validators.email]],
-      company: [''],
-      projectType: ['', Validators.required],
-      budget: [''],
-      message: ['', [Validators.required, Validators.minLength(10)]],
-      timeline: ['']
+      message: ['', [Validators.required, Validators.minLength(10)]]
     });
   }
 
   private initializeEmailJS(): void {
-    // Initialisation d'EmailJS
-    emailjs.init(this.emailJSConfig.userID);
+    emailjs.init(this.emailJSConfig.publicKey);
   }
 
   async onSubmit(): Promise<void> {
@@ -94,47 +82,43 @@ export class ContactComponent implements OnInit {
       this.showErrorMessage = false;
 
       try {
-        // Préparation des données pour EmailJS
+        // Génération de la date/heure
+        const now = new Date();
+        const formattedTime = now.toLocaleString('fr-FR', {
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+
         const templateParams = {
-          from_name: this.contactForm.value.name,
-          from_email: this.contactForm.value.email,
-          company: this.contactForm.value.company || 'Non spécifiée',
-          project_type: this.contactForm.value.projectType,
-          budget: this.contactForm.value.budget || 'Non spécifié',
-          message: this.contactForm.value.message,
-          timeline: this.contactForm.value.timeline || 'Non spécifiée',
-          to_name: 'Gaël', // Ton nom
+          name: this.contactForm.value.name,
+          time: formattedTime,
+          message: this.contactForm.value.message
         };
 
-        // Envoi via EmailJS
         await emailjs.send(
           this.emailJSConfig.serviceID,
           this.emailJSConfig.templateID,
           templateParams
         );
 
-        // Succès
         this.showSuccessMessage = true;
         this.contactForm.reset();
-        
-        // Analytics/tracking (optionnel)
-        this.trackFormSubmission('success');
 
       } catch (error) {
         console.error('Erreur lors de l\'envoi:', error);
         this.showErrorMessage = true;
-        this.trackFormSubmission('error');
       } finally {
         this.isSubmitting = false;
-        
-        // Auto-hide messages après 5 secondes
+
         setTimeout(() => {
           this.showSuccessMessage = false;
           this.showErrorMessage = false;
         }, 5000);
       }
     } else {
-      // Marquer tous les champs comme touchés pour afficher les erreurs
       Object.keys(this.contactForm.controls).forEach(key => {
         this.contactForm.get(key)?.markAsTouched();
       });
@@ -145,14 +129,6 @@ export class ContactComponent implements OnInit {
     faq.isOpen = !faq.isOpen;
   }
 
-  private trackFormSubmission(status: 'success' | 'error'): void {
-    // Ici tu peux ajouter du tracking (Google Analytics, etc.)
-    console.log(`Form submission: ${status}`);
-  }
-
-  // Getters pour faciliter l'accès aux contrôles du formulaire
   get name() { return this.contactForm.get('name'); }
-  get email() { return this.contactForm.get('email'); }
-  get projectType() { return this.contactForm.get('projectType'); }
   get message() { return this.contactForm.get('message'); }
 }

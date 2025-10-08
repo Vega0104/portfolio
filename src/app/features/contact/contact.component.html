@@ -1,335 +1,112 @@
+
 <!-- Hero Contact Section -->
 <section class="section-padding pt-24">
   <div class="max-w-4xl mx-auto text-center">
-    
+
     <h1 class="section-title">Parlons de votre projet</h1>
     <p class="text-xl text-gray-400 max-w-2xl mx-auto mb-8">
-      Vous avez un projet en tête ? Une opportunité à discuter ? 
+      Vous avez un projet en tête ? Une opportunité à discuter ?
       Je serais ravi d'échanger avec vous sur vos défis techniques !
     </p>
-
-    <!-- Quick Stats -->
-    <div class="grid grid-cols-3 gap-4 max-w-md mx-auto mb-16">
-      <div class="text-center">
-        <div class="text-2xl font-bold text-cyan-400">24h</div>
-        <div class="text-sm text-gray-400">Temps de réponse</div>
-      </div>
-      <div class="text-center">
-        <div class="text-2xl font-bold text-purple-400">100%</div>
-        <div class="text-sm text-gray-400">Projets livrés</div>
-      </div>
-      <div class="text-center">
-        <div class="text-2xl font-bold text-green-400">2+</div>
-        <div class="text-sm text-gray-400">Ans d'expérience</div>
-      </div>
-    </div>
 
   </div>
 </section>
 
-<!-- Contact Methods -->
+<!-- Contact Form -->
 <section class="section-padding pt-0">
-  <div class="max-w-6xl mx-auto">
-    
-    <div class="grid lg:grid-cols-2 gap-12 items-start">
-      
-      <!-- Formulaire -->
-      <div class="order-2 lg:order-1">
-        <div class="glass-effect p-8 lg:p-10">
-          <h2 class="text-2xl font-bold gradient-text mb-8">Envoyez-moi un message</h2>
-          
-          <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="space-y-6">
-            
-            <!-- Nom -->
-            <div class="input-group">
-              <label for="name" class="block text-sm font-medium text-gray-300 mb-2">
-                Nom complet *
-              </label>
-              <input
-                type="text"
-                id="name"
-                formControlName="name"
-                class="contact-input"
-                placeholder="Votre nom et prénom"
-                autocomplete="name">
-              
-              @if (contactForm.get('name')?.invalid && contactForm.get('name')?.touched) {
-                <div class="error-message">
-                  Le nom est requis (minimum 2 caractères)
-                </div>
-              }
-            </div>
+  <div class="max-w-3xl mx-auto">
 
-            <!-- Email -->
-            <div class="input-group">
-              <label for="email" class="block text-sm font-medium text-gray-300 mb-2">
-                Email *
-              </label>
-              <input
-                type="email"
-                id="email"
-                formControlName="email"
-                class="contact-input"
-                placeholder="votre.email@exemple.com"
-                autocomplete="email">
-              
-              @if (contactForm.get('email')?.invalid && contactForm.get('email')?.touched) {
-                <div class="error-message">
-                  @if (contactForm.get('email')?.errors?.['required']) {
-                    L'email est requis
-                  }
-                  @if (contactForm.get('email')?.errors?.['email']) {
-                    Format d'email invalide
-                  }
-                </div>
-              }
-            </div>
+    <div class="glass-effect p-8 lg:p-12">
+      <h2 class="text-2xl font-bold gradient-text mb-8 text-center">Envoyez-moi un message</h2>
 
-            <!-- Entreprise -->
-            <div class="input-group">
-              <label for="company" class="block text-sm font-medium text-gray-300 mb-2">
-                Entreprise / Organisation
-              </label>
-              <input
-                type="text"
-                id="company"
-                formControlName="company"
-                class="contact-input"
-                placeholder="Nom de votre entreprise (optionnel)"
-                autocomplete="organization">
-            </div>
+      <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="space-y-6">
 
-            <!-- Type de projet -->
-            <div class="input-group">
-              <label for="projectType" class="block text-sm font-medium text-gray-300 mb-2">
-                Type de projet *
-              </label>
-              <select
-                id="projectType"
-                formControlName="projectType"
-                class="contact-input">
-                <option value="">Sélectionnez le type de projet</option>
-                <option value="job">💼 Opportunité d'emploi</option>
-                <option value="freelance">🚀 Mission freelance</option>
-                <option value="collaboration">🤝 Collaboration</option>
-                <option value="consultation">💡 Consultation technique</option>
-                <option value="other">🔧 Autre</option>
-              </select>
-              
-              @if (contactForm.get('projectType')?.invalid && contactForm.get('projectType')?.touched) {
-                <div class="error-message">
-                  Veuillez sélectionner un type de projet
-                </div>
-              }
-            </div>
+        <!-- Nom -->
+        <div class="input-group">
+          <label for="name" class="block text-sm font-medium text-gray-300 mb-2">
+            Votre nom *
+          </label>
+          <input
+            type="text"
+            id="name"
+            formControlName="name"
+            class="contact-input w-full"
+            placeholder="Jean Dupont"
+            autocomplete="name">
 
-            <!-- Budget (optionnel) -->
-            <div class="input-group">
-              <label for="budget" class="block text-sm font-medium text-gray-300 mb-2">
-                Budget estimé (optionnel)
-              </label>
-              <select
-                id="budget"
-                formControlName="budget"
-                class="contact-input">
-                <option value="">💰 Non défini</option>
-                <option value="< 5k">💵 Moins de 5 000€</option>
-                <option value="5k-15k">💴 5 000€ - 15 000€</option>
-                <option value="15k-30k">💶 15 000€ - 30 000€</option>
-                <option value="30k+">💎 Plus de 30 000€</option>
-                <option value="salary">💼 Poste salarié</option>
-              </select>
-            </div>
-
-            <!-- Message -->
-            <div class="input-group">
-              <label for="message" class="block text-sm font-medium text-gray-300 mb-2">
-                Message *
-              </label>
-              <textarea
-                id="message"
-                formControlName="message"
-                rows="6"
-                class="contact-input resize-none"
-                placeholder="Décrivez votre projet, vos besoins ou votre opportunité...&#10;&#10;Plus vous êtes précis, mieux je pourrai vous aider ! 🚀"></textarea>
-              
-              @if (contactForm.get('message')?.invalid && contactForm.get('message')?.touched) {
-                <div class="error-message">
-                  Le message est requis (minimum 10 caractères)
-                </div>
-              }
-            </div>
-
-            <!-- Disponibilité -->
-            <div class="input-group">
-              <label for="timeline" class="block text-sm font-medium text-gray-300 mb-2">
-                Timeline souhaitée
-              </label>
-              <select
-                id="timeline"
-                formControlName="timeline"
-                class="contact-input">
-                <option value="">⏰ Non défini</option>
-                <option value="asap">🚀 Dès que possible</option>
-                <option value="1month">📅 Dans le mois</option>
-                <option value="3months">🗓️ Dans les 3 mois</option>
-                <option value="6months">📆 Dans les 6 mois</option>
-                <option value="later">⏳ Plus tard</option>
-              </select>
-            </div>
-
-            <!-- Bouton Submit -->
-            <button
-              type="submit"
-              [disabled]="contactForm.invalid || isSubmitting"
-              class="w-full btn-primary py-4 text-lg font-semibold relative overflow-hidden"
-              [class.opacity-50]="contactForm.invalid || isSubmitting">
-              
-              @if (isSubmitting) {
-                <div class="flex items-center justify-center gap-3">
-                  <div class="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
-                  <span>Envoi en cours...</span>
-                </div>
-              } @else {
-                <div class="flex items-center justify-center gap-2">
-                  <span>Envoyer le message</span>
-                  <span class="text-xl">🚀</span>
-                </div>
-              }
-            </button>
-
-          </form>
-
-          <!-- Message de confirmation -->
-          @if (showSuccessMessage) {
-            <div class="mt-6 p-4 bg-green-500/20 border border-green-500/30 rounded-lg">
-              <div class="flex items-center gap-3">
-                <span class="text-2xl">✅</span>
-                <div>
-                  <p class="text-green-400 font-semibold">Message envoyé avec succès !</p>
-                  <p class="text-sm text-gray-300">Je vous répondrai dans les 24h.</p>
-                </div>
-              </div>
+          @if (contactForm.get('name')?.invalid && contactForm.get('name')?.touched) {
+            <div class="error-message">
+              Le nom est requis (minimum 2 caractères)
             </div>
           }
+        </div>
 
-          @if (showErrorMessage) {
-            <div class="mt-6 p-4 bg-red-500/20 border border-red-500/30 rounded-lg">
-              <div class="flex items-center gap-3">
-                <span class="text-2xl">❌</span>
-                <div>
-                  <p class="text-red-400 font-semibold">Erreur lors de l'envoi</p>
-                  <p class="text-sm text-gray-300">Veuillez réessayer ou me contacter directement.</p>
-                </div>
-              </div>
+        <!-- Message -->
+        <div class="input-group">
+          <label for="message" class="block text-sm font-medium text-gray-300 mb-2">
+            Votre message *
+          </label>
+          <textarea
+            id="message"
+            formControlName="message"
+            rows="8"
+            class="contact-input resize-none w-full"
+            placeholder="Bonjour, j'aimerais discuter d'un projet..."></textarea>
+
+          @if (contactForm.get('message')?.invalid && contactForm.get('message')?.touched) {
+            <div class="error-message">
+              Le message est requis (minimum 10 caractères)
             </div>
           }
-
-        </div>
-      </div>
-
-      <!-- Informations Contact -->
-      <div class="order-1 lg:order-2 space-y-8">
-        
-        <!-- Contact Direct -->
-        <div class="glass-effect p-8">
-          <h3 class="text-xl font-bold text-cyan-400 mb-6">Contact Direct</h3>
-          
-          <div class="space-y-4">
-            
-            <!-- Email -->
-            <div class="flex items-center gap-4">
-              <div class="text-2xl">📧</div>
-              <div>
-                <div class="text-white font-medium">Email</div>
-                <a href="mailto:gael&#64;exemple.com" class="text-cyan-400 hover:text-cyan-300 transition-colors">
-                  gael&#64;exemple.com
-                </a>
-              </div>
-            </div>
-
-            <!-- LinkedIn -->
-            <div class="flex items-center gap-4">
-              <div class="text-2xl">💼</div>
-              <div>
-                <div class="text-white font-medium">LinkedIn</div>
-                <a href="#" target="_blank" class="text-cyan-400 hover:text-cyan-300 transition-colors">
-                  linkedin.com/in/gael-dev
-                </a>
-              </div>
-            </div>
-
-            <!-- GitHub -->
-            <div class="flex items-center gap-4">
-              <div class="text-2xl">👨‍💻</div>
-              <div>
-                <div class="text-white font-medium">GitHub</div>
-                <a href="#" target="_blank" class="text-cyan-400 hover:text-cyan-300 transition-colors">
-                  github.com/gael-dev
-                </a>
-              </div>
-            </div>
-
-            <!-- Localisation -->
-            <div class="flex items-center gap-4">
-              <div class="text-2xl">📍</div>
-              <div>
-                <div class="text-white font-medium">Localisation</div>
-                <div class="text-gray-400">Paris, France</div>
-              </div>
-            </div>
-
-          </div>
         </div>
 
-        <!-- Disponibilité -->
-        <div class="glass-effect p-8">
-          <h3 class="text-xl font-bold text-green-400 mb-6">Disponibilité</h3>
-          
-          <div class="space-y-4">
-            <div class="flex items-center gap-3">
-              <div class="w-3 h-3 bg-green-400 rounded-full"></div>
-              <span class="text-white">Disponible pour nouveaux projets</span>
+        <!-- Bouton Submit -->
+        <button
+          type="submit"
+          [disabled]="contactForm.invalid || isSubmitting"
+          class="w-full btn-primary py-4 text-lg font-semibold relative overflow-hidden"
+          [class.opacity-50]="contactForm.invalid || isSubmitting">
+
+          @if (isSubmitting) {
+            <div class="flex items-center justify-center gap-3">
+              <div class="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
+              <span>Envoi en cours...</span>
             </div>
-            
-            <div class="text-gray-300 text-sm">
-              <p>🕐 Temps de réponse : Sous 24h</p>
-              <p>🚀 Démarrage : Flexible selon projet</p>
-              <p>🌍 Travail : Remote / Hybride / Présentiel</p>
+          } @else {
+            <div class="flex items-center justify-center gap-2">
+              <span>Envoyer</span>
+              <span class="text-xl">🚀</span>
+            </div>
+          }
+        </button>
+
+      </form>
+
+      <!-- Message de confirmation -->
+      @if (showSuccessMessage) {
+        <div class="mt-6 p-4 bg-green-500/20 border border-green-500/30 rounded-lg">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">✅</span>
+            <div>
+              <p class="text-green-400 font-semibold">Message envoyé avec succès !</p>
+              <p class="text-sm text-gray-300">Je vous répondrai dans les 24h.</p>
             </div>
           </div>
         </div>
+      }
 
-        <!-- Types de projets -->
-        <div class="glass-effect p-8">
-          <h3 class="text-xl font-bold text-purple-400 mb-6">Projets recherchés</h3>
-          
-          <div class="space-y-3">
-            <div class="flex items-center gap-3">
-              <span class="text-green-400">✓</span>
-              <span class="text-gray-300">Développement Full Stack</span>
-            </div>
-            <div class="flex items-center gap-3">
-              <span class="text-green-400">✓</span>
-              <span class="text-gray-300">Applications Angular</span>
-            </div>
-            <div class="flex items-center gap-3">
-              <span class="text-green-400">✓</span>
-              <span class="text-gray-300">APIs REST / Microservices</span>
-            </div>
-            <div class="flex items-center gap-3">
-              <span class="text-green-400">✓</span>
-              <span class="text-gray-300">Consulting technique</span>
-            </div>
-            <div class="flex items-center gap-3">
-              <span class="text-green-400">✓</span>
-              <span class="text-gray-300">CDI / Alternance</span>
+      @if (showErrorMessage) {
+        <div class="mt-6 p-4 bg-red-500/20 border border-red-500/30 rounded-lg">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">❌</span>
+            <div>
+              <p class="text-red-400 font-semibold">Erreur lors de l'envoi</p>
+              <p class="text-sm text-gray-300">Veuillez réessayer plus tard.</p>
             </div>
           </div>
         </div>
+      }
 
-      </div>
-      
     </div>
   </div>
 </section>
@@ -337,11 +114,11 @@
 <!-- FAQ Section -->
 <section class="section-padding bg-gradient-to-b from-transparent to-slate-900/20">
   <div class="max-w-4xl mx-auto">
-    
+
     <h2 class="text-3xl font-bold text-center gradient-text mb-12">Questions Fréquentes</h2>
-    
+
     <div class="space-y-4">
-      
+
       @for (faq of faqs; track faq.question) {
         <div class="glass-effect overflow-hidden">
           <button
@@ -352,7 +129,7 @@
               ⌄
             </span>
           </button>
-          
+
           @if (faq.isOpen) {
             <div class="px-6 pb-6 border-t border-white/10">
               <p class="text-gray-300 pt-4">{{ faq.answer }}</p>
@@ -360,7 +137,7 @@
           }
         </div>
       }
-      
+
     </div>
   </div>
 </section>

@@ -1,250 +1,313 @@
-<!-- Header Section -->
+<!-- Header -->
 <section class="section-padding pt-24">
   <div class="max-w-6xl mx-auto text-center">
-    
-    <h1 class="section-title">Mes Projets chez GE Healthcare</h1>
-    <p class="text-xl text-gray-400 max-w-3xl mx-auto mb-12">
-      Applications critiques pour l'imagerie médicale ayant un impact direct sur le quotidien des professionnels de santé
+    <h1 class="section-title">Mes Projets</h1>
+    <p class="text-xl text-gray-400 max-w-3xl mx-auto mb-10">
+      Découvrez mes réalisations professionnelles, personnelles et académiques
     </p>
-
-    <!-- Filtres -->
-    <div class="flex flex-wrap justify-center gap-4 mb-16">
-      <button 
-        (click)="filterProjects('all')"
-        [class.active]="activeFilter === 'all'"
-        class="filter-btn">
-        Tous les projets
-      </button>
-      <button 
-        (click)="filterProjects('professional')"
-        [class.active]="activeFilter === 'professional'"
-        class="filter-btn">
-        🏥 GE Healthcare
-      </button>
-      <button 
-        (click)="filterProjects('dashboards')"
-        [class.active]="activeFilter === 'dashboards'"
-        class="filter-btn">
-        📊 Dashboards
-      </button>
-      <button 
-        (click)="filterProjects('medical')"
-        [class.active]="activeFilter === 'medical'"
-        class="filter-btn">
-        🖼️ Imagerie Médicale
-      </button>
-    </div>
-
+    <p class="text-xs text-gray-500">
+      Chaque carte ouvre un <strong>aperçu</strong> et un <strong>article détaillé</strong>
+      (Présentation · Contexte · Étapes · Acteurs · Résultats · Futur · Critique).
+    </p>
   </div>
 </section>
 
-<!-- Projets Grid -->
-<section class="section-padding pt-0">
-  <div class="max-w-7xl mx-auto">
-    
-    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-      
-      @for (project of filteredProjects; track project.id) {
-        <div class="project-card glass-effect hover:scale-105 transition-all duration-300 cursor-pointer"
-             (click)="openProjectDetails(project)">
-          
-          <!-- Image du projet -->
-          <div class="relative overflow-hidden rounded-t-xl h-48 bg-gradient-to-br from-gray-800 to-gray-900">
-            @if (project.image) {
-              <img [src]="project.image" [alt]="project.title" 
-                   class="w-full h-full object-cover hover:scale-110 transition-transform duration-300">
-            } @else {
-              <div class="w-full h-full flex items-center justify-center">
-                <div class="text-6xl">{{ project.icon }}</div>
-              </div>
-            }
-            
-            <!-- Badge de catégorie -->
-            <div class="absolute top-4 right-4">
-              <span [class]="getCategoryClass(project.category)" 
-                    class="px-3 py-1 rounded-full text-xs font-semibold">
-                {{ getCategoryLabel(project.category) }}
-              </span>
-            </div>
+<!-- Article détaillé -->
+<section *ngIf="articleProject() as project; else listView" class="section-padding pt-0">
+  <div class="max-w-4xl mx-auto">
+    <button (click)="goToList()" class="btn-secondary mb-6">← Retour aux projets</button>
 
-            <!-- Tags techniques (overlay) -->
-            <div class="absolute bottom-2 left-2 flex flex-wrap gap-1">
-              @for (tech of project.technologies.slice(0, 3); track tech) {
-                <span class="bg-black/50 text-white px-2 py-1 rounded text-xs">
-                  {{ tech }}
-                </span>
-              }
-              @if (project.technologies.length > 3) {
-                <span class="bg-black/50 text-white px-2 py-1 rounded text-xs">
-                  +{{ project.technologies.length - 3 }}
-                </span>
-              }
-            </div>
-          </div>
-
-          <!-- Contenu -->
-          <div class="p-6">
-            <h3 class="text-xl font-bold text-white mb-2">{{ project.title }}</h3>
-            <p class="text-gray-400 text-sm mb-4 line-clamp-3">{{ project.description }}</p>
-            
-            <!-- Impact/Résultats -->
-            @if (project.impact) {
-              <div class="mb-4">
-                <span class="text-green-400 text-sm font-medium">🎯 {{ project.impact }}</span>
-              </div>
-            }
-
-            <!-- Actions -->
-            <div class="flex gap-3">
-              @if (project.liveUrl) {
-                <a [href]="project.liveUrl" target="_blank" 
-                   class="btn-primary text-sm py-2 px-4 flex-1 text-center"
-                   (click)="$event.stopPropagation()">
-                  🚀 Démo
-                </a>
-              }
-              @if (project.githubUrl) {
-                <a [href]="project.githubUrl" target="_blank" 
-                   class="btn-secondary text-sm py-2 px-4 flex-1 text-center"
-                   (click)="$event.stopPropagation()">
-                  📂 Code
-                </a>
-              }
-              @if (!project.liveUrl && !project.githubUrl) {
-                <button class="btn-primary text-sm py-2 px-4 flex-1"
-                        (click)="$event.stopPropagation()">
-                  🔒 Projet privé
-                </button>
-              }
-            </div>
-          </div>
-
-        </div>
-      }
-      
-    </div>
-
-    <!-- Message si aucun projet -->
-    @if (filteredProjects.length === 0) {
-      <div class="text-center py-16">
-        <div class="text-6xl mb-4">🔍</div>
-        <p class="text-xl text-gray-400">Aucun projet trouvé dans cette catégorie</p>
+    <!-- Header du projet -->
+    <header class="mb-10 text-center">
+      <div class="text-6xl mb-4">
+        <img *ngIf="project.image" [src]="project.image" [alt]="project.title" class="w-full max-w-2xl mx-auto h-64 object-cover rounded-lg mb-4">
+        <span *ngIf="!project.image && project.icon" class="text-7xl">{{ project.icon }}</span>
       </div>
-    }
+      <h2 class="text-4xl font-bold mb-3" [ngClass]="project.colorClass">{{ project.title }}</h2>
+      <p class="text-gray-400 text-lg mb-4">{{ project.short }}</p>
 
+      <!-- Métadonnées -->
+      <div class="flex flex-wrap items-center justify-center gap-4 text-sm text-gray-400">
+        <span class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full"
+                [class.bg-cyan-400]="project.type === 'pro'"
+                [class.bg-green-400]="project.type === 'perso'"
+                [class.bg-purple-400]="project.type === 'school'"></span>
+          {{ project.type === 'pro' ? 'Professionnel' : project.type === 'perso' ? 'Personnel' : 'École' }}
+        </span>
+        <span>📅 {{ project.date }}</span>
+        <span>⏱️ {{ project.duration }}</span>
+      </div>
+
+      <!-- Tags -->
+      <div class="flex flex-wrap items-center justify-center gap-2 mt-4">
+        <span *ngFor="let tag of project.tags"
+              class="px-3 py-1 bg-slate-800/50 text-cyan-400 text-xs rounded-full border border-cyan-400/20">
+          {{ tag }}
+        </span>
+      </div>
+    </header>
+
+    <article class="prose prose-invert max-w-none">
+
+      <!-- 1. Présentation -->
+      <section class="mb-12">
+        <h3 class="text-2xl font-semibold mb-4 gradient-text">📋 Présentation du projet</h3>
+        <div class="glass-effect p-6">
+          <p class="text-gray-300 whitespace-pre-line">{{ project.article.presentation }}</p>
+        </div>
+      </section>
+
+      <!-- 2. Contexte (Objectifs, Contexte, Enjeux, Risques) -->
+      <section class="mb-12">
+        <h3 class="text-2xl font-semibold mb-4 gradient-text">🎯 Objectifs & Contexte</h3>
+
+        <div class="space-y-4">
+          <div class="glass-effect p-5">
+            <h4 class="text-lg font-semibold text-cyan-400 mb-2">Objectifs</h4>
+            <p class="text-gray-300 whitespace-pre-line">{{ project.article.context.objectives }}</p>
+          </div>
+
+          <div class="glass-effect p-5">
+            <h4 class="text-lg font-semibold text-purple-400 mb-2">Contexte</h4>
+            <p class="text-gray-300 whitespace-pre-line">{{ project.article.context.context }}</p>
+          </div>
+
+          <div class="glass-effect p-5">
+            <h4 class="text-lg font-semibold text-amber-400 mb-2">Enjeux</h4>
+            <p class="text-gray-300 whitespace-pre-line">{{ project.article.context.stakes }}</p>
+          </div>
+
+          <div class="glass-effect p-5">
+            <h4 class="text-lg font-semibold text-red-400 mb-2">Risques</h4>
+            <p class="text-gray-300 whitespace-pre-line">{{ project.article.context.risks }}</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Étapes -->
+      <section class="mb-12">
+        <h3 class="text-2xl font-semibold mb-4 gradient-text">🛠️ Étapes & Réalisations</h3>
+        <div class="glass-effect p-6">
+          <p class="text-gray-300 whitespace-pre-line">{{ project.article.steps }}</p>
+        </div>
+      </section>
+
+      <!-- 4. Acteurs -->
+      <section class="mb-12">
+        <h3 class="text-2xl font-semibold mb-4 gradient-text">👥 Acteurs & Interactions</h3>
+        <div class="glass-effect p-6">
+          <p class="text-gray-300 whitespace-pre-line">{{ project.article.actors }}</p>
+        </div>
+      </section>
+
+      <!-- 5. Résultats -->
+      <section class="mb-12">
+        <h3 class="text-2xl font-semibold mb-4 gradient-text">✨ Résultats</h3>
+
+        <div class="space-y-4">
+          <div class="glass-effect p-5">
+            <h4 class="text-lg font-semibold text-green-400 mb-2">Pour moi</h4>
+            <p class="text-gray-300 whitespace-pre-line">{{ project.article.results.personal }}</p>
+          </div>
+
+          <div class="glass-effect p-5">
+            <h4 class="text-lg font-semibold text-blue-400 mb-2">Pour l'entreprise</h4>
+            <p class="text-gray-300 whitespace-pre-line">{{ project.article.results.company }}</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Lendemains du projet -->
+      <section class="mb-12">
+        <h3 class="text-2xl font-semibold mb-4 gradient-text">🚀 Lendemains du projet</h3>
+
+        <div class="space-y-4">
+          <div class="glass-effect p-5">
+            <h4 class="text-lg font-semibold text-cyan-400 mb-2">Futur immédiat</h4>
+            <p class="text-gray-300 whitespace-pre-line">{{ project.article.future.immediate }}</p>
+          </div>
+
+          <div class="glass-effect p-5">
+            <h4 class="text-lg font-semibold text-purple-400 mb-2">À distance</h4>
+            <p class="text-gray-300 whitespace-pre-line">{{ project.article.future.midterm }}</p>
+          </div>
+
+          <div class="glass-effect p-5">
+            <h4 class="text-lg font-semibold text-green-400 mb-2">Aujourd'hui</h4>
+            <p class="text-gray-300 whitespace-pre-line">{{ project.article.future.today }}</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Regard critique -->
+      <section class="mb-12">
+        <h3 class="text-2xl font-semibold mb-4 gradient-text">🔍 Mon regard critique</h3>
+        <div class="glass-effect p-6 border-l-4 border-amber-400">
+          <p class="text-gray-300 whitespace-pre-line">{{ project.article.critique }}</p>
+        </div>
+      </section>
+
+    </article>
   </div>
 </section>
 
-<!-- Appel à l'action -->
-<section class="section-padding bg-gradient-to-b from-transparent to-slate-900/20">
-  <div class="max-w-4xl mx-auto text-center">
-    
-    <div class="glass-effect p-8 lg:p-12">
-      <h2 class="text-3xl font-bold gradient-text mb-6">Intéressé par mon travail ?</h2>
-      <p class="text-xl text-gray-300 mb-8">
-        Ces projets ne sont qu'un aperçu de ce que je peux créer. 
-        Discutons de votre prochain défi technique !
-      </p>
-      
-      <div class="flex flex-col sm:flex-row gap-4 justify-center">
-        <a routerLink="/contact" class="btn-primary">
-          Parlons de votre projet
-        </a>
-        <a href="#" class="btn-secondary" (click)="downloadCV($event)">
-          📄 Télécharger mon CV
-        </a>
-      </div>
-    </div>
-    
-  </div>
-</section>
+<!-- Vue liste -->
+<ng-template #listView>
 
-<!-- Modal de détails (optionnel pour plus tard) -->
-@if (selectedProject) {
-  <div class="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4"
-       (click)="closeProjectDetails()">
-    <div class="glass-effect max-w-4xl w-full max-h-[90vh] overflow-y-auto p-8"
-         (click)="$event.stopPropagation()">
-      
-      <div class="flex justify-between items-start mb-6">
-        <h2 class="text-2xl font-bold gradient-text">{{ selectedProject.title }}</h2>
-        <button (click)="closeProjectDetails()" 
-                class="text-gray-400 hover:text-white text-2xl">
-          ✕
-        </button>
-      </div>
+  <!-- Projets Professionnels -->
+  <section class="section-padding pt-0" *ngIf="proProjects().length > 0">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl font-bold gradient-text text-center mb-10">Projets Professionnels</h2>
 
-      <div class="grid lg:grid-cols-2 gap-8">
-        
-        <!-- Image/Contenu -->
-        <div>
-          @if (selectedProject.image) {
-            <img [src]="selectedProject.image" [alt]="selectedProject.title" 
-                 class="w-full rounded-xl mb-4">
-          } @else {
-            <div class="w-full h-64 bg-gradient-to-br from-gray-800 to-gray-900 rounded-xl flex items-center justify-center mb-4">
-              <div class="text-8xl">{{ selectedProject.icon }}</div>
-            </div>
-          }
-          
-          <p class="text-gray-300 text-lg">{{ selectedProject.description }}</p>
-        </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <article
+          *ngFor="let p of proProjects(); trackBy: trackById"
+          class="glass-effect p-6 hover:scale-[1.02] transition cursor-pointer flex flex-col"
+          (click)="openModal(p)"
+          tabindex="0"
+          role="button"
+          [attr.aria-label]="'Ouvrir l\'aperçu de ' + p.title">
 
-        <!-- Détails -->
-        <div class="space-y-6">
-          
-          <!-- Technologies -->
-          <div>
-            <h3 class="text-lg font-semibold text-cyan-400 mb-3">Technologies utilisées</h3>
-            <div class="flex flex-wrap gap-2">
-              @for (tech of selectedProject.technologies; track tech) {
-                <span class="bg-cyan-500/20 text-cyan-400 px-3 py-1 rounded-full text-sm">
-                  {{ tech }}
-                </span>
-              }
-            </div>
+          <!-- Icône - Hauteur fixe -->
+          <div class="text-4xl mb-3 h-12 flex items-center">
+            <span *ngIf="p.icon">{{ p.icon }}</span>
           </div>
 
-          <!-- Impact -->
-          @if (selectedProject.impact) {
-            <div>
-              <h3 class="text-lg font-semibold text-green-400 mb-3">Impact</h3>
-              <p class="text-gray-300">{{ selectedProject.impact }}</p>
-            </div>
-          }
+          <!-- Titre - Hauteur fixe 2 lignes -->
+          <h3 class="text-xl font-semibold mb-2 min-h-[3.5rem] line-clamp-2" [ngClass]="p.colorClass">
+            {{ p.title }}
+          </h3>
 
-          <!-- Défis -->
-          @if (selectedProject.challenges) {
-            <div>
-              <h3 class="text-lg font-semibold text-purple-400 mb-3">Défis relevés</h3>
-              <ul class="text-gray-300 space-y-2">
-                @for (challenge of selectedProject.challenges; track challenge) {
-                  <li class="flex items-start gap-2">
-                    <span class="text-purple-400 mt-1">•</span>
-                    <span>{{ challenge }}</span>
-                  </li>
-                }
-              </ul>
-            </div>
-          }
+          <!-- Description - Hauteur fixe 3 lignes -->
+          <p class="text-gray-300 mb-4 flex-grow min-h-[4.5rem] line-clamp-3">
+            {{ p.short }}
+          </p>
 
-          <!-- Actions -->
-          <div class="flex gap-4 pt-4">
-            @if (selectedProject.liveUrl) {
-              <a [href]="selectedProject.liveUrl" target="_blank" class="btn-primary flex-1 text-center">
-                🚀 Voir la démo
-              </a>
-            }
-            @if (selectedProject.githubUrl) {
-              <a [href]="selectedProject.githubUrl" target="_blank" class="btn-secondary flex-1 text-center">
-                📂 Voir le code
-              </a>
-            }
+          <!-- Bouton et badge - Toujours en bas -->
+          <div class="flex items-center justify-between mt-auto">
+            <a class="btn-secondary"
+               [routerLink]="['/projects', p.slug]"
+               (click)="$event.stopPropagation()">
+              Voir le projet
+            </a>
+            <span class="text-xs text-cyan-400 font-medium">Pro</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projets Personnels -->
+  <section class="section-padding pt-0" *ngIf="persoProjects().length > 0">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl font-bold gradient-text text-center mb-10">Projets Personnels</h2>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <article
+          *ngFor="let p of persoProjects(); trackBy: trackById"
+          class="glass-effect p-6 hover:scale-[1.02] transition cursor-pointer flex flex-col"
+          (click)="openModal(p)"
+          tabindex="0"
+          role="button"
+          [attr.aria-label]="'Ouvrir l\'aperçu de ' + p.title">
+
+          <!-- Icône - Hauteur fixe -->
+          <div class="text-4xl mb-3 h-12 flex items-center">
+            <span *ngIf="p.icon">{{ p.icon }}</span>
           </div>
 
-        </div>
-      </div>
+          <!-- Titre - Hauteur fixe 2 lignes -->
+          <h3 class="text-xl font-semibold mb-2 min-h-[3.5rem] line-clamp-2" [ngClass]="p.colorClass">
+            {{ p.title }}
+          </h3>
 
+          <!-- Description - Hauteur fixe 3 lignes -->
+          <p class="text-gray-300 mb-4 flex-grow min-h-[4.5rem] line-clamp-3">
+            {{ p.short }}
+          </p>
+
+          <!-- Bouton et badge - Toujours en bas -->
+          <div class="flex items-center justify-between mt-auto">
+            <a class="btn-secondary"
+               [routerLink]="['/projects', p.slug]"
+               (click)="$event.stopPropagation()">
+              Voir le projet
+            </a>
+            <span class="text-xs text-green-400 font-medium">Perso</span>
+          </div>
+        </article>
+      </div>
     </div>
+  </section>
+
+  <!-- Projets École -->
+  <section class="section-padding pt-0" *ngIf="schoolProjects().length > 0">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl font-bold gradient-text text-center mb-10">Projets Académiques</h2>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <article
+          *ngFor="let p of schoolProjects(); trackBy: trackById"
+          class="glass-effect p-6 hover:scale-[1.02] transition cursor-pointer flex flex-col"
+          (click)="openModal(p)"
+          tabindex="0"
+          role="button"
+          [attr.aria-label]="'Ouvrir l\'aperçu de ' + p.title">
+
+          <!-- Icône - Hauteur fixe -->
+          <div class="text-4xl mb-3 h-12 flex items-center">
+            <span *ngIf="p.icon">{{ p.icon }}</span>
+          </div>
+
+          <!-- Titre - Hauteur fixe 2 lignes -->
+          <h3 class="text-xl font-semibold mb-2 min-h-[3.5rem] line-clamp-2" [ngClass]="p.colorClass">
+            {{ p.title }}
+          </h3>
+
+          <!-- Description - Hauteur fixe 3 lignes -->
+          <p class="text-gray-300 mb-4 flex-grow min-h-[4.5rem] line-clamp-3">
+            {{ p.short }}
+          </p>
+
+          <!-- Bouton et badge - Toujours en bas -->
+          <div class="flex items-center justify-between mt-auto">
+            <a class="btn-secondary"
+               [routerLink]="['/projects', p.slug]"
+               (click)="$event.stopPropagation()">
+              Voir le projet
+            </a>
+            <span class="text-xs text-purple-400 font-medium">École</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</ng-template>
+
+<!-- Modale -->
+<div *ngIf="showModal()" class="fixed inset-0 z-50 flex items-center justify-center p-4"
+     role="dialog" aria-modal="true" (click)="closeModal()">
+  <div class="absolute inset-0 bg-black/60 backdrop-blur" aria-hidden="true"></div>
+  <div class="relative glass-effect max-w-xl w-full p-6" (click)="$event.stopPropagation()">
+    <button class="absolute right-3 top-3 text-gray-400 hover:text-white"
+            aria-label="Fermer" (click)="closeModal()">✕</button>
+
+    <div class="text-5xl mb-2 text-center">
+      <span *ngIf="modalProject()?.icon">{{ modalProject()?.icon }}</span>
+    </div>
+
+    <h3 class="text-2xl font-bold mb-2 text-center" [ngClass]="modalProject()?.colorClass">
+      {{ modalProject()?.title }}
+    </h3>
+
+    <p class="text-gray-300 mb-4 text-center">{{ modalProject()?.short }}</p>
+
+    <a class="btn-primary block text-center"
+       [routerLink]="['/projects', modalProject()?.slug]"
+       (click)="closeModal()">
+      Ouvrir l'article détaillé
+    </a>
   </div>
-}
+</div>
